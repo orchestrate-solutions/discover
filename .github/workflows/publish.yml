@@ -25,7 +25,9 @@ jobs:
       - name: Build publication
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
-        run: python tools/build.py --base-url "${BASE_URL:-https://example.org/discover}"
+        run: |
+          base="${BASE_URL:-https://example.org/discover}"
+          python tools/build.py --base-url "${base/#http:/https:}"
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
