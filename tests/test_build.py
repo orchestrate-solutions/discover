@@ -33,6 +33,13 @@ class PublicationTests(unittest.TestCase):
                 self.assertNotIn('<select id="appearance"',page)
                 self.assertIn("orchestrate-appearance",page)
             self.assertIn('data-theme="dark"',css)
+    def test_responsive_layout(self):
+        css=(ROOT/"assets/style.css").read_text()
+        self.assertIn("@media (max-width:640px)",css)
+        self.assertIn("flex-wrap:nowrap",css)
+        self.assertIn("width:44px;height:44px",css)
+        self.assertIn("overflow-wrap:break-word",css)
+
     def test_escape(self):
         self.assertIn("&lt;script&gt;",markdown("<script>"))
         with self.assertRaises(ValueError): inline("[unsafe](javascript:alert)")

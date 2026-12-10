@@ -9,3 +9,33 @@
 .theme-control:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .theme-control .theme-sun,.theme-control[data-dark="true"] .theme-moon{display:none}
 .theme-control[data-dark="true"] .theme-sun{display:block}
+
+/* Compact responsive header and accessible theme target. */
+.header-actions{flex-wrap:nowrap;flex-shrink:0}
+.theme-control{width:44px;height:44px;flex:0 0 44px}
+header .brand,header nav a{white-space:nowrap}
+main{min-width:0;overflow-wrap:break-word}
+h1,h2{text-wrap:balance}
+@media (max-width:640px){
+  .shell{padding-inline:clamp(16px,5vw,28px)}
+  header{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px;padding:12px 0}
+  .header-actions{gap:8px;margin-left:auto}
+  header nav{gap:0}
+  header nav a{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
+  .hero{padding:44px 0 36px}
+  h1{font-size:clamp(32px,9.5vw,52px);line-height:1.1;letter-spacing:-.045em;margin:16px 0 22px}
+  .intro{font-size:17px;line-height:1.65}
+  footer{gap:8px 16px;padding:18px 0 24px;font-size:12px}
+}
+
+@media (max-width:640px){
+  header .brand{font-size:22px}
+  .hero .eyebrow{font-size:10px}
+  .article{padding:34px 0 44px}
+  .article h1{font-size:clamp(30px,8.5vw,46px);line-height:1.14;letter-spacing:-.04em}
+  .article .intro{font-size:17px}
+  .article h2{font-size:22px;margin-top:28px}
+  .entry{padding:20px 0}
+  .entry h2{font-size:22px}
+  .entries{padding-bottom:26px}
+}
