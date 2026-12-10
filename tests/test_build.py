@@ -47,8 +47,11 @@ class PublicationTests(unittest.TestCase):
             for path in ("index.html","articles/how-we-choose-what-to-share/index.html"):
                 page=(out/path).read_text()
                 self.assertNotIn('<nav aria-label="Main navigation">',page)
-                self.assertIn('<span>A publication by <a href="https://orchestrate.solutions/">Orchestrate</a></span>',page)
-                self.assertIn('A publication by <a href="https://orchestrate.solutions/">Orchestrate</a>',page)
+                self.assertIn('<span>A publication by <a class="publisher-link" href="https://orchestrate.solutions/">Orchestrate</a></span>',page)
+                self.assertIn('class="footer-brand" href="https://example.org/">Discover.</a>',page)
+                self.assertIn('class="rss-link" href="https://example.org/feed.xml" aria-label="RSS feed"',page)
+                self.assertIn('class="footer-copyright">© 2026 Orchestrate LLC</small>',page)
+                self.assertEqual(page.count('href="https://orchestrate.solutions/"'),1)
 
     def test_public_brand_and_link_style(self):
         with tempfile.TemporaryDirectory() as d:
