@@ -27,6 +27,10 @@ class PublicationTests(unittest.TestCase):
                 page=(out/path).read_text()
                 self.assertIn('name="color-scheme" content="light dark"',page)
                 self.assertIn('media="(prefers-color-scheme: dark)"',page)
+                self.assertIn('id="appearance"',page)
+                self.assertIn('value="system"',page)
+                self.assertIn("orchestrate-appearance",page)
+            self.assertIn('data-theme="dark"',css)
     def test_escape(self):
         self.assertIn("&lt;script&gt;",markdown("<script>"))
         with self.assertRaises(ValueError): inline("[unsafe](javascript:alert)")

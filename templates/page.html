@@ -6,6 +6,33 @@
 <title>$title</title><meta name="description" content="$description"><link rel="canonical" href="$canonical">
 <meta property="og:title" content="$title"><meta property="og:description" content="$description"><meta property="og:url" content="$canonical"><meta property="og:type" content="$og_type">
 <link rel="alternate" type="application/rss+xml" title="Discover RSS" href="$base/feed.xml">
+<script>
+(function(){
+  var key='orchestrate-appearance', root=document.documentElement, mode='system';
+  function valid(v){return v==='light'||v==='dark'||v==='system';}
+  try{var stored=localStorage.getItem(key);if(valid(stored))mode=stored;}catch(e){}
+  function apply(){
+    if(mode==='system')root.removeAttribute('data-theme');else root.setAttribute('data-theme',mode);
+    var dark=mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){
+      m.content=dark?'#191815':'#faf9f6';
+    });
+    var select=document.getElementById('appearance');if(select)select.value=mode;
+  }
+  apply();
+  document.addEventListener('DOMContentLoaded',function(){
+    var select=document.getElementById('appearance');
+    if(!select)return;
+    apply();select.closest('label').hidden=false;
+    select.addEventListener('change',function(){
+      if(!valid(select.value))return;mode=select.value;
+      try{localStorage.setItem(key,mode);}catch(e){}apply();
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply);
+    window.addEventListener('storage',function(e){if(e.key===key){mode=valid(e.newValue)?e.newValue:'system';apply();}});
+  });
+})();
+</script>
 <link rel="stylesheet" href="$base/assets/style.css">
 <script type="application/ld+json">$schema</script>
-</head><body><a class="skip" href="#main">Skip to content</a><div class="shell"><header><a class="brand" href="$base/"><span>Discover</span>.</a><nav aria-label="Main navigation"><a href="https://orchestrate.solutions/">Orchestrate Solutions</a></nav></header><main id="main">$body</main><footer><span>A publication by Orchestrate Solutions</span><a href="$base/feed.xml">RSS feed</a></footer></div></body></html>
+</head><body><a class="skip" href="#main">Skip to content</a><div class="shell"><header><a class="brand" href="$base/"><span>Discover</span>.</a><div class="header-actions"><nav aria-label="Main navigation"><a href="https://orchestrate.solutions/">Orchestrate Solutions</a></nav><label class="theme-control" hidden>Appearance <select id="appearance" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></header><main id="main">$body</main><footer><span>A publication by Orchestrate Solutions</span><a href="$base/feed.xml">RSS feed</a></footer></div></body></html>
