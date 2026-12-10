@@ -100,9 +100,9 @@ def build(output, base):
         item=ET.SubElement(channel,"item")
         for key,val in [("title",a["title"]),("link",url),("guid",url),("description",a["description"])]:
             ET.SubElement(item,key).text=val
-    home='<section class="hero"><p class="eyebrow">A publication by Orchestrate Solutions</p><h1>Useful things.<br>Worth discovering.</h1><p class="intro">'+ESC(SITE["description"])+'</p></section><section class="entries" aria-label="Latest articles"><h2>Latest discoveries</h2>'+''.join(items)+'</section>'
+    home='<section class="hero"><p class="eyebrow">A publication by Orchestrate</p><h1>Useful things.<br>Worth discovering.</h1><p class="intro">'+ESC(SITE["description"])+'</p></section><section class="entries" aria-label="Latest articles"><h2>Latest discoveries</h2>'+''.join(items)+'</section>'
     schema={"@context":"https://schema.org","@type":"WebSite","name":SITE["name"],"url":base+"/","description":SITE["description"],"publisher":{"@type":"Organization","name":SITE["publisher"]}}
-    (output/"index.html").write_text(page(base,"Discover | Orchestrate Solutions",SITE["description"],base+"/",home,schema),encoding="utf-8")
+    (output/"index.html").write_text(page(base,"Discover | Orchestrate",SITE["description"],base+"/",home,schema),encoding="utf-8")
     write_xml(output/"sitemap.xml",sitemap);write_xml(output/"feed.xml",rss)
     (output/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: "+base+"/sitemap.xml\n")
     print(f"Built {len(articles)} published articles at {base}")

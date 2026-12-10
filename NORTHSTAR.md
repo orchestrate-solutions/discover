@@ -1,5 +1,5 @@
 # Discover
-A publication operated by Orchestrate Solutions. Help people discover genuinely useful tools, ideas and resources. Start with one audience and learn from honest measurements. No fabricated reviews, thin search-targeted pages or undisclosed sponsorships. Articles are the measurable experimental units; distribution capability is the research objective.
+A publication operated by Orchestrate. Help people discover genuinely useful tools, ideas and resources. Start with one audience and learn from honest measurements. No fabricated reviews, thin search-targeted pages or undisclosed sponsorships. Articles are the measurable experimental units; distribution capability is the research objective.
 
 Public serving and deployment must not depend on the Mac. Source and build history live in GitHub; GitHub Pages serves generated files. The host SEO laboratory owns private experimental data. The editorial repository must not contain credentials, private query exports or visitor data.
 

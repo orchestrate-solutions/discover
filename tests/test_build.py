@@ -46,8 +46,21 @@ class PublicationTests(unittest.TestCase):
             build(out,"https://example.org")
             for path in ("index.html","articles/how-we-choose-what-to-share/index.html"):
                 page=(out/path).read_text()
-                self.assertIn('aria-label="Orchestrate Solutions homepage">Orchestrate</a>',page)
-                self.assertIn('A publication by Orchestrate Solutions',page)
+                self.assertIn('aria-label="Orchestrate homepage">Orchestrate</a>',page)
+                self.assertIn('A publication by Orchestrate',page)
+
+    def test_public_brand_and_link_style(self):
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/"site"
+            build(out,"https://discover.example.org")
+            for name in ("index.html","articles/how-we-choose-what-to-share/index.html"):
+                text=(out/name).read_text()
+                self.assertNotIn("Orchestrate Solutions",text)
+                self.assertIn("A publication by Orchestrate",text)
+            css=(out/"assets/style.css").read_text()
+            self.assertIn("header nav a{color:var(--muted);text-decoration:none",css)
+            self.assertIn(".entry h2 a{text-decoration:none}",css)
+            self.assertIn(".article p a,.article li a{color:var(--accent);text-decoration:underline",css)
 
     def test_escape(self):
         self.assertIn("&lt;script&gt;",markdown("<script>"))

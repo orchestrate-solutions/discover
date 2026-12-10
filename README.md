@@ -1,5 +1,5 @@
 # Discover
-Static editorial publication by Orchestrate Solutions, built by Python and deployed by GitHub Pages.
+Static editorial publication by Orchestrate, built by Python and deployed by GitHub Pages.
 
 ## Publish
 Create a Markdown file under articles/ with JSON front matter (valid YAML subset). Required: title, slug, description, published (ISO date), category, status (draft or published). Optional: experiment_id and target_queries. The deliberately small Markdown renderer supports paragraphs, H2/H3, unordered lists and absolute HTTP(S) links. Drafts are never included in generated pages. Source in a public repository is public, even for drafts: never put private material here.
