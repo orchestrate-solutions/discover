@@ -40,14 +40,15 @@ class PublicationTests(unittest.TestCase):
         self.assertIn("width:44px;height:44px",css)
         self.assertIn("overflow-wrap:break-word",css)
 
-    def test_compact_navigation(self):
+    def test_compact_header_and_footer_attribution(self):
         with tempfile.TemporaryDirectory() as d:
             out=Path(d)/"site"
             build(out,"https://example.org")
             for path in ("index.html","articles/how-we-choose-what-to-share/index.html"):
                 page=(out/path).read_text()
-                self.assertIn('aria-label="Orchestrate homepage">Orchestrate</a>',page)
-                self.assertIn('A publication by Orchestrate',page)
+                self.assertNotIn('<nav aria-label="Main navigation">',page)
+                self.assertIn('<span>A publication by <a href="https://orchestrate.solutions/">Orchestrate</a></span>',page)
+                self.assertIn('A publication by <a href="https://orchestrate.solutions/">Orchestrate</a>',page)
 
     def test_public_brand_and_link_style(self):
         with tempfile.TemporaryDirectory() as d:
@@ -56,7 +57,7 @@ class PublicationTests(unittest.TestCase):
             for name in ("index.html","articles/how-we-choose-what-to-share/index.html"):
                 text=(out/name).read_text()
                 self.assertNotIn("Orchestrate Solutions",text)
-                self.assertIn("A publication by Orchestrate",text)
+                self.assertIn("A publication by ",text)
             css=(out/"assets/style.css").read_text()
             self.assertIn("header nav a{color:var(--muted);text-decoration:none",css)
             self.assertIn(".entry h2 a{text-decoration:none}",css)

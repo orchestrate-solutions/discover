@@ -48,3 +48,6 @@ header nav a:hover,header nav a:focus-visible{color:var(--accent)}
 footer a,.back{text-decoration:none;color:var(--muted)}
 footer a:hover,footer a:focus-visible,.back:hover,.back:focus-visible{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px}
 .article p a,.article li a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px}
+
+/* The publisher is linked in the footer, not the publication header. */
+footer span a{font-weight:550;color:inherit}
