@@ -40,6 +40,15 @@ class PublicationTests(unittest.TestCase):
         self.assertIn("width:44px;height:44px",css)
         self.assertIn("overflow-wrap:break-word",css)
 
+    def test_compact_navigation(self):
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/"site"
+            build(out,"https://example.org")
+            for path in ("index.html","articles/how-we-choose-what-to-share/index.html"):
+                page=(out/path).read_text()
+                self.assertIn('aria-label="Orchestrate Solutions homepage">Orchestrate</a>',page)
+                self.assertIn('A publication by Orchestrate Solutions',page)
+
     def test_escape(self):
         self.assertIn("&lt;script&gt;",markdown("<script>"))
         with self.assertRaises(ValueError): inline("[unsafe](javascript:alert)")
