@@ -16,6 +16,17 @@ class PublicationTests(unittest.TestCase):
             self.assertIn("https://example.org/discover/sitemap.xml",(out/"robots.txt").read_text())
             self.assertEqual(len(ET.parse(out/"sitemap.xml").getroot()),2)
             self.assertEqual(len(ET.parse(out/"feed.xml").findall("./channel/item")),1)
+    def test_system_appearance(self):
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/"site"
+            build(out,"https://example.org")
+            css=(out/"assets/style.css").read_text()
+            self.assertIn("color-scheme:light dark",css)
+            self.assertIn("prefers-color-scheme: dark",css)
+            for path in ("index.html","articles/how-we-choose-what-to-share/index.html"):
+                page=(out/path).read_text()
+                self.assertIn('name="color-scheme" content="light dark"',page)
+                self.assertIn('media="(prefers-color-scheme: dark)"',page)
     def test_escape(self):
         self.assertIn("&lt;script&gt;",markdown("<script>"))
         with self.assertRaises(ValueError): inline("[unsafe](javascript:alert)")
